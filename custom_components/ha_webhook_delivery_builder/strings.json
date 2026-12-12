@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a webhook delivery",
+        "data": {
+          "name": "Delivery name",
+          "url": "Webhook URL",
+          "method": "HTTP method",
+          "headers": "Headers",
+          "body_template": "JSON body template",
+          "interval": "Delivery interval",
+          "entities": "Send on entity state changes",
+          "debounce": "Entity change debounce",
+          "timeout": "Request timeout"
+        },
+        "data_description": {
+          "body_template": "Enter a Jinja template that renders to valid JSON.",
+          "debounce": "Wait this long after the most recent change before sending."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an HTTP or HTTPS URL without credentials or a fragment.",
+      "invalid_headers": "Enter valid HTTP header names and values. Home Assistant sets Host, Content-Length and Transfer-Encoding.",
+      "invalid_template": "The template must render to valid JSON with the current Home Assistant state.",
+      "invalid_name": "Enter a delivery name.",
+      "invalid_seconds": "Enter a finite number of seconds."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit webhook delivery",
+        "data": {
+          "name": "Delivery name",
+          "url": "Webhook URL",
+          "method": "HTTP method",
+          "headers": "Headers",
+          "body_template": "JSON body template",
+          "interval": "Delivery interval",
+          "entities": "Send on entity state changes",
+          "debounce": "Entity change debounce",
+          "timeout": "Request timeout"
+        },
+        "data_description": {
+          "body_template": "Enter a Jinja template that renders to valid JSON.",
+          "debounce": "Wait this long after the most recent change before sending."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an HTTP or HTTPS URL without credentials or a fragment.",
+      "invalid_headers": "Enter valid HTTP header names and values. Home Assistant sets Host, Content-Length and Transfer-Encoding.",
+      "invalid_template": "The template must render to valid JSON with the current Home Assistant state.",
+      "invalid_name": "Enter a delivery name.",
+      "invalid_seconds": "Enter a finite number of seconds."
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Send webhook delivery",
+      "description": "Send a configured webhook delivery immediately.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Delivery"
+        },
+        "body": {
+          "name": "JSON body override",
+          "description": "Use this JSON for this send."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "delivery_unavailable": {
+      "message": "Select a loaded webhook delivery."
+    },
+    "invalid_body": {
+      "message": "Enter valid JSON for the body override."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "{delivery} status"
+      }
+    },
+    "button": {
+      "send_now": {
+        "name": "{delivery} send now"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "domain": "ha_webhook_delivery_builder",
+  "name": "Webhook Delivery Builder",
+  "codeowners": ["@lachieh"],
+  "config_flow": true,
+  "documentation": "https://github.com/lachieh/ha-webhook-delivery-builder",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/lachieh/ha-webhook-delivery-builder/issues",
+  "version": "0.1.0"
+}

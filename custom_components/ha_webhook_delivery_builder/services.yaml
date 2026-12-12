@@ -1,0 +1,11 @@
+send:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: ha_webhook_delivery_builder
+    body:
+      selector:
+        text:
+          multiline: true
